@@ -1,0 +1,82 @@
+include:
+  - component: $CI_SERVER_FQDN/sre-team/cicd/components/manifest-trigger/api@1.1.0
+    inputs:
+      trigger-path: argocd/$HARBOR_PROJECT/manifest
+  - component: $CI_SERVER_FQDN/sre-team/cicd/components/docker-flow/buildkit@1.2.1
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: always
+    - when: never
+
+stages:
+  - prepare
+  - build
+  - deploy
+
+default:
+  tags:
+    - '250.69-docker'
+
+.default-rules:
+  development:
+    - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+-Development\.\d+$/
+      variables:
+        ENVIRONMENT: development
+        LOCATION: tm-099200
+  staging:
+    - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+-Staging\.\d+$/
+      variables:
+        ENVIRONMENT: staging
+        LOCATION: tm-199185
+  production:
+    - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+-Production\.\d+$/
+      variables:
+        ENVIRONMENT: production
+        LOCATION: tm-160190
+
+variables:
+  SERVICE_NAME: redir-pm-flow
+  IMAGE_REPO: $HARBOR_PROJECT/$SERVICE_NAME
+  IMAGE_TAG: $CI_COMMIT_TAG
+  IMAGE_NAME: $IMAGE_REPO
+  DOCKERFILE: Dockerfile
+  EXPOSE: 8080
+  GIT_DEPTH: 1
+
+prepare:
+  stage: prepare
+  image: alpine:latest
+  script:
+    - echo "Preparing the environment"
+    - echo "ENVIRONMENT=$ENVIRONMENT" >> .env
+    - echo "LOCATION=$LOCATION" >> .env
+    - cat .env
+  artifacts:
+    expire_in: '30m'
+    reports:
+      dotenv: .env
+  rules:
+    - !reference [.default-rules, development]
+    - !reference [.default-rules, staging]
+    - !reference [.default-rules, production]
+
+image:build:
+  stage: build
+  extends: .docker-flow-buildkit
+  variables:
+    BUILD_OPTS: filename=$DOCKERFILE
+  timeout: 30 minutes
+
+deploy:
+  stage: deploy
+  extends: .trigger
+  variables:
+    GIT_STRATEGY: none
+  needs:
+    - job: prepare
+      artifacts: true
+    - job: image:build
+      optional: true
+      artifacts: false

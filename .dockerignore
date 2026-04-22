@@ -1,0 +1,16 @@
+**/.git
+**/.vs
+**/.vscode
+**/bin
+**/obj
+**/out
+**/.idea
+**/Dockerfile*
+**/docker-compose*
+.dockerignore
+**/.env
+**/node_modules
+README.md
+docs/
+tests/
+.claude/
