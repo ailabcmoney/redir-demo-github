@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Redir", "Redir.csproj", "{AB9ABFBD-0E2F-7E5E-BB30-AAF1D39329D8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AB9ABFBD-0E2F-7E5E-BB30-AAF1D39329D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB9ABFBD-0E2F-7E5E-BB30-AAF1D39329D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB9ABFBD-0E2F-7E5E-BB30-AAF1D39329D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB9ABFBD-0E2F-7E5E-BB30-AAF1D39329D8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2C702F13-5E2F-430D-851A-4B410C2C90FB}
+	EndGlobalSection
+EndGlobal
